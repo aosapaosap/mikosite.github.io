@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Video Intro Example</title>
+  <style>
+    /* Cover the whole viewport with the video */
+    #intro-video {
+      position: fixed;
+      top: 0; left: 0; 
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 9999; /* place on top */
+      background: black;
+    }
+
+    /* Hide overflow while video shows */
+    body.loading {
+      overflow: hidden;
+    }
+
+    /* Main content is hidden by default */
+    #main-content {
+      display: none;
+    }
+  </style>
+</head>
+<body class="loading">
+
+  <video id="intro-video" autoplay muted playsinline>
+    <source src="Ad 15 sec Green Screen.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <div id="main-content">
+    <h1>Welcome to the webpage!</h1>
+    <p>Here is the main content of your page.</p>
+  </div>
+
+  <script>
+    const video = document.getElementById('intro-video');
+    const mainContent = document.getElementById('main-content');
+    const body = document.body;
+
+    video.addEventListener('ended', () => {
+      // Hide the video
+      video.style.display = 'none';
+
+      // Show main content
+      mainContent.style.display = 'block';
+
+      // Remove body loading class (to re-enable scrolling)
+      body.classList.remove('loading');
+    });
+  </script>
+
+</body>
+</html>

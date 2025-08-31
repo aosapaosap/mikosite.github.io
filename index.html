@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Miko Site</title>
+        <link rel="icon" href="MS Sakura Icon.png" type="image/x-icon">
+        <link rel="stylesheet" href="home.css" type="text/css">
+        <link rel="stylesheet" href="test.css" type="text/css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap" rel="stylesheet">
+    </head>
+
+<body class="loading">  
+    <video id="intro-video" autoplay playsinline>
+            <source src="Mikosite Intro.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+    </video>
+
+      <script>
+    const video = document.getElementById('intro-video');
+    const body = document.body;
+
+    video.addEventListener('ended', () => {
+      // Hide the video
+      video.style.display = 'none';
+
+      // Remove body loading class (to re-enable scrolling)
+      body.classList.remove('loading'); 
+    });
+    </script>
+
+    <header id="navi">
+        <link rel="stylesheet" href="homepage.css" type="text/css">
+        <img src="Miko Logo.png" type="img/png" alt="Miko Logo" style="padding-right: 35%; margin-left: 50px">
+          <nav>
+              <ul>
+                  <li><a href="#main-content"><img src="Miko Home Navi.png" type="img/png" style= "width: 150px; height: 40px"></a></li>
+                  <li><a href="#about"><img src="Miko About Navi.png" type="img/png" style= "width: 150px; height: 40px"></a></li>
+                  <li><a href="updates.html"><img src="Miko Updates Navi.png" type="img/png" style= "width: 150px; height: 40px"></a></li>
+                  <li><a href="35p.html"><img src="Miko 35P Navi.png" type="img/png" style= "width: 150px; height: 40px; margin-right: 50px"></a></li>
+              </ul>
+    </header>
+
+<hr>
+
+    <footer id="main-content">
+      <h1>TEST</h1>
+        <!--Sakura Miko nyahello etc-->
+    </footer>
+
+<hr>
+
+    <footer id="about">
+      <div class="long_miko">
+        <img src="Mikosite About Avatar.png" type="img/png" style="width: 650px; height: 1000px;">
+      <div class="about_text">
+        <p>Sakura Miko embarked on her VTubing journey with a spark of enthusiasm and a dream to connect with audiences worldwide. Initially,
+she faced challenges in carving out her unique niche in the bustling
+virtual world. However, her charming personality and genuine
+interactions quickly won the hearts of many fans. Over time, she honed
+her streaming skills, incorporating a mix of gaming, singing, and engaging
+content that showcased her versatility. Today, Sakura Miko stands as a
+beloved figure in the VTubing community, inspiring both newcomers and
+seasoned creators alike.</p>
+    </footer>
+
+    <footer id="socials">
+        <img src="Miko Socials Section.png" type="img/png" style="width: 400px; height: 100px;">
+        <div class="socials-nav">
+          <link rel="stylesheet" href="socpage.css" type="text/css">
+          <nav>
+              <ul>
+                  <li><a href="https://www.youtube.com/@SakuraMiko"><img src="MS YT Icon.png" type="img/png" style= "width: 150px; height: 150px"></a></li>
+                  <li><a href="https://twitter.com/sakuramiko35"><img src="MS X Icon.png" type="img/png" style= "width: 150px; height: 150px"></a></li>
+                  <li><a href="https://www.twitch.tv/sakuramiko_hololive"><img src="MS Twitch Icon.png" type="img/png" style= "width: 150px; height: 150px"></a></li>
+                  <li><a href="https://hololive.hololivepro.com/talents/sakuramiko/"><img src="MS Holo Icon.png" type="img/png" style= "width: 300px; height: 150px; margin-right: 50px"></a></li>
+              </ul>
+          </nav>
+        </div>
+    </footer>
+
+    <footer id="credits">
+      <h4 style="color:rgb(0, 0, 0)">All Rights Reserved to COVER Corp.</h4>
+    </footer>
+
+  <script>
+const navi = document.getElementById('navi');
+const about = document.getElementById('about');
+const main = document.getElementById('main-content');
+
+// Show header when #about is visible
+const showObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navi.style.display = 'flex';
+        navi.style.opacity = '1';
+        navi.style.visibility = 'visible';
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
+
+// Hide header when #main-content is visible
+const hideObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navi.style.display = 'none';
+        navi.style.opacity = '0';
+        navi.style.visibility = 'hidden';
+        navi.style.transition = 'opacity 0.5s ease, visibility 0.5s';
+        navi.style.display = 'flex';
+      }
+    });
+  },
+  { threshold: '0.01' }
+);
+
+showObserver.observe(about);
+hideObserver.observe(main);
+  </script>
+</body>

@@ -1,0 +1,40 @@
+img {
+    width: 250px; /* Adjust as needed */
+    height: 90px; /* Adjust as needed */
+    margin-left: 0px /* Adjust as needed */
+
+}
+
+ul {
+    list-style-type: none;
+    margin: 0; /* Adjust as needed */;
+    margin-right: 0px;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+    align-items: center; /* Center items vertically */
+    justify-content: center; /* Center items horizontally */
+}
+
+li {
+    display: inline;
+    font-size: 0px;
+}
+
+a{
+    color: rgb(255, 255, 255); /* Or a color you prefer */
+}
+
+a:visited {
+    color: rgb(255, 255, 255); /* Or a color you prefer */
+}
+
+a:hover {
+    color: rgb(255, 0, 162); /* Or a color you prefer */
+}
+
+li::before {
+  content: "|"; /* Insert content that looks like bullets */
+  padding-right: 150px;
+  color: rgb(255, 255, 255); /* Or a color you prefer */
+}
